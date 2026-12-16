@@ -1,6 +1,6 @@
 #include "control.h"
 #include "../../models.h"
-#include "../CreateModel/createModel.h"
+#include "../Model/createModel.h"
 #include <cmath>
 
 void HandleControls(olc::PixelGameEngine& Engine, Player& PlayerInfo, float fElapsedTime, std::vector<mesh>& toDraw)

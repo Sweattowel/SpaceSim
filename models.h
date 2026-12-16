@@ -41,20 +41,24 @@ struct mesh
     std::vector<triangle> triangles;
 };
 
-struct Planet
+struct Object
 {
-    float p_x = 0.0f;
-    float p_y = 0.0f;
-    float p_z = 0.0f;
-    
-    float p_vx = 0.0f;
-    float p_vy = 0.0f;
-    float p_vz = 0.0f;
 
-    float rotX = 0.0f;
-    float rotY = 0.0f;
+    int obj_ID = -1;
+    std::string obj_Name = "untitledObject";
+
+    float obj_Mass = 1.0f;
+
+    vec3d obj_POS = {0.0f, 0.0f, 0.0f};
+    vec3d obj_Vel = {0.0f, 0.0f, 0.0f};
+
+    vec2d obj_Rot = {0.0f, 0.0f };
+    vec2d obj_RotVel = {0.0f, 0.0f};
     
-    mesh p_mesh;
+    mesh obj_Mesh;
+
+    bool obj_DrawHeading = false;
+    
 };
 enum DrawFlag
 {

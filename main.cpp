@@ -5,7 +5,7 @@
 #include "olcPixelGameEngine.h"
 
 #include "models.h"
-#include "./Helpers/CreateModel/createModel.h"
+#include "./Helpers/Model/createModel.h"
 #include "./Helpers/Render/render.h"
 #include "./Helpers/Math/math.h"
 
@@ -22,7 +22,7 @@ class Sim : public olc::PixelGameEngine
 
     private:
 
-        std::vector<mesh> ToDraw;
+        std::vector<Object> Objects;
         Player PlayerInfo;
 
         mat4x4 matProj;
@@ -33,10 +33,15 @@ class Sim : public olc::PixelGameEngine
 
             matProj = Matrix_MakeProjection(90.0f, (float)ScreenHeight() / (float)ScreenWidth(), 0.1f, 1000.0f);
 
-            mesh Sphere = CreateModel::CreateSphereMesh(9,9, 10.0f, PlayerInfo.p_Camera);
-            mesh Cube = CreateModel::CreateCubeMesh(20.0f, {0.0f,0.0f,0.0f});
-            ToDraw.push_back(Sphere);
-            ToDraw.push_back(Cube);
+            Object Sphere;
+            
+            Sphere.obj_Mesh = CreateModel::CreateSphereMesh(9,9, 10.0f, PlayerInfo.p_Camera);
+            
+            Object Cube;
+            Cube.obj_Mesh = CreateModel::CreateCubeMesh(20.0f, {0.0f,0.0f,0.0f});
+            
+            Objects.push_back(Sphere);
+            Objects.push_back(Cube);
 
 
             
@@ -45,6 +50,13 @@ class Sim : public olc::PixelGameEngine
 
         bool OnUserUpdate(float fElapsedTime) override
         {
+            std::vector<mesh> ToDraw;
+            
+            for (int i = 0; i < Objects.size(); i++) {
+                //TODO add rotate and move mesh before sending it to be rendered and handle rendering as purely rendering so it is seperate and simple
+                ToDraw.push_back(Objects[i].obj_Mesh);
+            }
+            
             HandleControls(*this, PlayerInfo, fElapsedTime, ToDraw);
             std::list<triangle> CreatedFrame =  CreateFrame(ToDraw, Sim::ScreenWidth(), Sim::ScreenHeight(), 90.0, PlayerInfo, matProj, *pDepthBuffer);
             RenderFrame(*this, CreatedFrame, PlayerInfo);
