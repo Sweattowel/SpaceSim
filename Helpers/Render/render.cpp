@@ -30,7 +30,7 @@ std::list<triangle> CreateFrame(std::vector<mesh>& ToDraw, float ScreenHeight, f
             vec3d vCameraRay = Vector_Sub(tri.p[0], PlayerInfo.p_Camera);
 
             if (Vector_DotProduct(normal, vCameraRay) > 0.0f) continue;
-            vec3d Sun = {1.0f, -100.0f, 1.0f};
+            vec3d Sun = {1.0f, 100.0f, 1.0f};
             float light = Vector_DotProduct(normal, Sun);
             
             tri.col.r *= light;

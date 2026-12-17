@@ -2,7 +2,7 @@
 
 #include <vector>
 #include "../../../SpaceSim/olcPixelGameEngine.h"
-#include "../../../SpaceSim/models.h"
+#include "../../Helpers/Model/models.h"
 
 std::list<triangle>  CreateFrame(std::vector<mesh>& ToDraw, float ScreenHeight, float ScreenWidth, float p_fov, Player& PlayerInfo, mat4x4& matProj, float& pDepthBuffer);
 void RenderFrame(olc::PixelGameEngine& engine, std::list<triangle> CreatedFrame, Player& PlayerInfo);

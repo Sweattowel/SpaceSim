@@ -2,7 +2,7 @@
 
 #include <string>
 #include <vector>
-#include "olcPixelGameEngine.h"
+#include "../../olcPixelGameEngine.h"
 
 struct mat4x4
 {
@@ -33,11 +33,11 @@ struct triangle
 
 struct mesh 
 {
-    vec3d Position = { 0.0f,0.0f,0.0f,0.0f };
-    float Yaw = 0.0f;
-    float Theta = 0.0f;
-    float d_Yaw = 1.0f;
-    float d_Theta = 0.0f;
+    //vec3d Position = { 0.0f,0.0f,0.0f,0.0f };
+   // float Yaw = 0.0f;
+    //float Theta = 0.0f;
+    //float d_Yaw = 1.0f;
+    //float d_Theta = 0.0f;
     std::vector<triangle> triangles;
 };
 
@@ -50,7 +50,7 @@ struct Object
     float obj_Mass = 1.0f;
 
     vec3d obj_POS = {0.0f, 0.0f, 0.0f};
-    vec3d obj_Vel = {0.0f, 0.0f, 0.0f};
+    vec3d obj_Vel = {10.0f, 0.0f, 0.0f};
 
     vec2d obj_Rot = {0.0f, 0.0f };
     vec2d obj_RotVel = {0.0f, 0.0f};
@@ -58,6 +58,9 @@ struct Object
     mesh obj_Mesh;
 
     bool obj_DrawHeading = false;
+
+    mesh update_Obj();
+
     
 };
 enum DrawFlag

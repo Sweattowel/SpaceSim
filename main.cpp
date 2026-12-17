@@ -4,7 +4,7 @@
 #include <vector>
 #include "olcPixelGameEngine.h"
 
-#include "models.h"
+#include "./Helpers/Model/models.h"
 #include "./Helpers/Model/createModel.h"
 #include "./Helpers/Render/render.h"
 #include "./Helpers/Math/math.h"
@@ -54,7 +54,11 @@ class Sim : public olc::PixelGameEngine
             
             for (int i = 0; i < Objects.size(); i++) {
                 //TODO add rotate and move mesh before sending it to be rendered and handle rendering as purely rendering so it is seperate and simple
-                ToDraw.push_back(Objects[i].obj_Mesh);
+                Object& curObj = Objects[i];
+
+                mesh drawMesh = curObj.update_Obj();
+
+                ToDraw.push_back(drawMesh);
             }
             
             HandleControls(*this, PlayerInfo, fElapsedTime, ToDraw);

@@ -1,5 +1,5 @@
 #include "control.h"
-#include "../../models.h"
+#include "../Model/models.h"
 #include "../Model/createModel.h"
 #include <cmath>
 
