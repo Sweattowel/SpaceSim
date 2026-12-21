@@ -1,6 +1,14 @@
 #include "math.h" 
 #include <cmath>
+#include <cstdint>
 
+uint8_t Clamp(uint8_t& toClamp, int& min, int& max)
+{
+    if (toClamp < min) return min;
+    if (toClamp > max) return max;
+
+    return toClamp;
+}
 vec3d Vector_Add(vec3d &v1, vec3d &v2)
 {
     return { v1.x + v2.x, v1.y + v2.y, v1.z + v2.z };

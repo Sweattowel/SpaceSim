@@ -7,7 +7,7 @@
 #include <vector>
 #include "../../Helpers/Math/math.h"
 
-std::list<triangle> CreateFrame(std::vector<mesh>& ToDraw, float ScreenHeight, float ScreenWidth, float p_fov, Player& PlayerInfo, mat4x4& matProj, float& pDepthBuffer)
+std::list<triangle> CreateFrame(std::vector<Object>& LightSources,std::vector<mesh>& ToDraw, float ScreenHeight, float ScreenWidth, float p_fov, Player& PlayerInfo, mat4x4& matProj, float& pDepthBuffer)
 {
     // return result
     std::list<triangle> Result;
@@ -30,12 +30,23 @@ std::list<triangle> CreateFrame(std::vector<mesh>& ToDraw, float ScreenHeight, f
             vec3d vCameraRay = Vector_Sub(tri.p[0], PlayerInfo.p_Camera);
 
             if (Vector_DotProduct(normal, vCameraRay) > 0.0f) continue;
-            vec3d Sun = {1.0f, 100.0f, 1.0f};
-            float light = Vector_DotProduct(normal, Sun);
-            
-            tri.col.r *= light;
-            tri.col.g *= light;
-            tri.col.b *= light;
+
+            for (Object& src : LightSources) 
+            {
+                vec3d srcNormal = GetNormal(tri, src.obj_POS);
+
+                vec3d distanceVec = Vector_Sub(src.obj_POS, srcNormal);
+                float distanceFloat = Vector_Length(distanceVec);
+
+                if (distanceFloat > 100.0f || distanceFloat <= 1.0f) continue;
+
+                float light = Vector_DotProduct(srcNormal, src.obj_POS);
+                
+                tri.col.r /= light;
+                tri.col.g /= light;
+                tri.col.b /= light;
+
+            }
 
             ConvertToViewSpace(tri, matView);
             int nClippedTriangles = 0;

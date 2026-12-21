@@ -2,8 +2,10 @@
 #include "../Model/models.h"
 #include "../Model/createModel.h"
 #include <cmath>
+#include <iostream>
+#include <ostream>
 
-void HandleControls(olc::PixelGameEngine& Engine, Player& PlayerInfo, float fElapsedTime, std::vector<mesh>& toDraw)
+void HandleControls(olc::PixelGameEngine& Engine, Player& PlayerInfo, float fElapsedTime, std::vector<Object>& Objects)
 {
     vec3d vTarget = {0.0f, 0.0f,1.0f };
     mat4x4 matCameraRot = Matrix_MakeRotationY(PlayerInfo.yaw);
@@ -72,21 +74,35 @@ void HandleControls(olc::PixelGameEngine& Engine, Player& PlayerInfo, float fEla
 
     if (Engine.GetKey(olc::Key::K).bPressed)
     {
+        std::cout << "Creating sphere" << std::endl;
+
         vec3d newPos = Vector_Add(PlayerInfo.p_Camera, vForward);
-        
-        mesh newSphere = CreateModel::CreateSphereMesh(10,10,10,newPos);
-        toDraw.push_back((newSphere)); 
+        Object sphere;
+        sphere.obj_POS = newPos;
+
+        sphere.obj_Mesh = CreateModel::CreateSphereMesh(10,10,10,newPos);
+        Objects.push_back(sphere); 
     }
     if (Engine.GetKey(olc::Key::L).bPressed)
     {
+        std::cout << "Creating cube" << std::endl;
+        
         vec3d newPos = Vector_Add(PlayerInfo.p_Camera, vForward);
+        
+        Object Cube;
+        Cube.emits_Light = true;
+        Cube.light_Level = 1.0f;
+        Cube.obj_POS = newPos;
+        
+        Cube.obj_Mesh = CreateModel::CreateCubeMesh(10, newPos);
 
-        mesh newCube = CreateModel::CreateCubeMesh(10, newPos);
-        toDraw.push_back((newCube)); 
+        Objects.push_back(Cube); 
     }
     if (Engine.GetKey(olc::Key::M).bPressed)
-    {
-        toDraw.clear();
+    {        
+        std::cout << "clearing objects" << std::endl;
+        
+        Objects.clear();
     }
 
     if (Engine.GetKey(olc::Key::NP_ADD).bPressed) PlayerInfo.Scale += 1.0f;

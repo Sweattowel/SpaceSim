@@ -38,12 +38,20 @@ class Sim : public olc::PixelGameEngine
             Sphere.obj_Mesh = CreateModel::CreateSphereMesh(9,9, 10.0f, PlayerInfo.p_Camera);
             
             Object Cube;
+            Cube.emits_Light = true;
+            Cube.light_Level = 0.5f;
+            Cube.obj_POS = {0.0f,40.0f,0.0f};
             Cube.obj_Mesh = CreateModel::CreateCubeMesh(20.0f, {0.0f,0.0f,0.0f});
             
             Objects.push_back(Sphere);
             Objects.push_back(Cube);
 
-
+            Cube.emits_Light = false;
+            Cube.light_Level = 0.5f;
+            Cube.obj_POS = {0.0f,0.0f,10.0f};
+            Cube.obj_Mesh = CreateModel::CreateCubeMesh(20.0f, {0.0f,0.0f,0.0f});
+            
+            Objects.push_back(Cube);
             
             return true;
         }
@@ -51,18 +59,22 @@ class Sim : public olc::PixelGameEngine
         bool OnUserUpdate(float fElapsedTime) override
         {
             std::vector<mesh> ToDraw;
+            std::vector<Object> LightSources;
             
-            for (int i = 0; i < Objects.size(); i++) {
-                //TODO add rotate and move mesh before sending it to be rendered and handle rendering as purely rendering so it is seperate and simple
-                Object& curObj = Objects[i];
+            for (Object& obj : Objects)
+            {
+                if (obj.emits_Light)
+                {
+                    LightSources.push_back(obj);
+                }
 
-                mesh drawMesh = curObj.update_Obj();
+                mesh drawMesh = obj.update_Obj();
 
                 ToDraw.push_back(drawMesh);
             }
             
-            HandleControls(*this, PlayerInfo, fElapsedTime, ToDraw);
-            std::list<triangle> CreatedFrame =  CreateFrame(ToDraw, Sim::ScreenWidth(), Sim::ScreenHeight(), 90.0, PlayerInfo, matProj, *pDepthBuffer);
+            HandleControls(*this, PlayerInfo, fElapsedTime, Objects);
+            std::list<triangle> CreatedFrame =  CreateFrame(LightSources, ToDraw, Sim::ScreenWidth(), Sim::ScreenHeight(), 90.0, PlayerInfo, matProj, *pDepthBuffer);
             RenderFrame(*this, CreatedFrame, PlayerInfo);
 
             return true;

@@ -4,7 +4,7 @@
 #include "../../../SpaceSim/olcPixelGameEngine.h"
 #include "../../Helpers/Model/models.h"
 
-std::list<triangle>  CreateFrame(std::vector<mesh>& ToDraw, float ScreenHeight, float ScreenWidth, float p_fov, Player& PlayerInfo, mat4x4& matProj, float& pDepthBuffer);
+std::list<triangle>  CreateFrame(std::vector<Object>& LightSources, std::vector<mesh>& ToDraw, float ScreenHeight, float ScreenWidth, float p_fov, Player& PlayerInfo, mat4x4& matProj, float& pDepthBuffer);
 void RenderFrame(olc::PixelGameEngine& engine, std::list<triangle> CreatedFrame, Player& PlayerInfo);
 
 mat4x4 CreateMatWorld(float fTheta = 0.0f, float fYaw = 0.0f);

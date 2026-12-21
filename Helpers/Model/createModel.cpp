@@ -4,13 +4,10 @@
 #include "../../olcPixelGameEngine.h"
 #include <cmath>
 #include <cstddef>
-#include <iostream>
 #include <vector>
 
 mesh CreateModel::CreateSphereMesh(int columns, int rows, float size, vec3d pos)
 {
-    std::cout << "Creating sphere mesh" << "\n";
-    
     float PI = 3.1415926535f;
     float radius = size / 2;
 
@@ -20,11 +17,11 @@ mesh CreateModel::CreateSphereMesh(int columns, int rows, float size, vec3d pos)
 
     for (size_t i = 0; i < rows; i++)
     {
-        float theta = PI * i / ( rows - 1 );
+        const float theta = PI * i / ( rows - 1 );
 
         for (size_t j = 0; j < columns; j++)
         {
-            float phi = 2 * PI * j / (columns - 1);
+            const float phi = 2.0f * PI * j / columns;
         
             vec3d newPoint;
 
@@ -89,34 +86,6 @@ mesh CreateModel::CreateCubeMesh(float size, vec3d pos)
     { 1.0f, 0.0f, 1.0f, 1.0f,    0.0f, 0.0f, 0.0f, 1.0f,    1.0f, 0.0f, 0.0f, 1.0f,		0.0f, 1.0f, 1.0f,		1.0f, 0.0f, 1.0f,		1.0f, 1.0f, 1.0f,},
 
     };
-    
-    for (triangle& tri : Result.triangles)
-    {
-        tri.p[0].x += pos.x;
-        tri.p[0].y += pos.y;
-        tri.p[0].z += pos.z;
-
-        tri.p[1].x += pos.x;
-        tri.p[1].y += pos.y;
-        tri.p[1].z += pos.z;
-        
-        tri.p[2].x += pos.x;
-        tri.p[2].y += pos.y;
-        tri.p[2].z += pos.z;
-
-        continue;
-        tri.p[0].x *= size;
-        tri.p[0].y *= size;
-        tri.p[0].z *= size;
-
-        tri.p[1].x *= size;
-        tri.p[1].y *= size;
-        tri.p[1].z *= size;
-        
-        tri.p[2].x *= size;
-        tri.p[2].y *= size;
-        tri.p[2].z *= size;
-    }
 
     return Result;
 }

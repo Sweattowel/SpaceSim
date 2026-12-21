@@ -6,4 +6,4 @@
 #include <vector>
 static bool ShowPlayerInfo = false;
 
-void HandleControls(olc::PixelGameEngine& Engine, Player& PlayerInfo, float fElapsedTime, std::vector<mesh>& toDraw);
+void HandleControls(olc::PixelGameEngine& Engine, Player& PlayerInfo, float fElapsedTime, std::vector<Object>& toDraw);

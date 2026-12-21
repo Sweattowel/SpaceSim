@@ -4,6 +4,8 @@
 
 #include <cmath>
 
+int Clamp(int& toClamp, int& min, int& max);
+
 vec3d Vector_Add(vec3d &v1, vec3d &v2);
 vec3d Vector_Sub(vec3d &v1, vec3d &v2);
 vec3d Vector_Mul(vec3d &v1, float k);

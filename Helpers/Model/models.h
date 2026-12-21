@@ -58,6 +58,9 @@ struct Object
     mesh obj_Mesh;
 
     bool obj_DrawHeading = false;
+    
+    bool emits_Light = false;
+    float light_Level = 0.0f;
 
     mesh update_Obj();
 
