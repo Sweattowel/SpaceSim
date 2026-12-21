@@ -34,7 +34,8 @@ std::list<triangle> CreateFrame(std::vector<Object>& LightSources,std::vector<me
             for (Object& src : LightSources) 
             {
                 vec3d srcNormal = GetNormal(tri, src.obj_POS);
-
+                srcNormal = Vector_Normalise(srcNormal);
+                
                 vec3d distanceVec = Vector_Sub(src.obj_POS, srcNormal);
                 float distanceFloat = Vector_Length(distanceVec);
 
