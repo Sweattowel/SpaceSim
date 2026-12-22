@@ -87,7 +87,7 @@ void HandleControls(olc::PixelGameEngine& Engine, Player& PlayerInfo, float fEla
     {
         std::cout << "Creating cube" << std::endl;
         
-        vec3d newPos = Vector_Add(PlayerInfo.p_Camera, vForward);
+        vec3d newPos = Vector_Add(PlayerInfo.p_Camera, PlayerInfo.vLookDir);
         
         Object Cube;
         Cube.emits_Light = true;

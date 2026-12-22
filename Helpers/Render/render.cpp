@@ -30,23 +30,45 @@ std::list<triangle> CreateFrame(std::vector<Object>& LightSources,std::vector<me
             vec3d vCameraRay = Vector_Sub(tri.p[0], PlayerInfo.p_Camera);
 
             if (Vector_DotProduct(normal, vCameraRay) > 0.0f) continue;
-
+            
+            std::vector<float> lightStrengths;
+            
             for (Object& src : LightSources) 
             {
-                vec3d srcNormal = GetNormal(tri, src.obj_POS);
-                srcNormal = Vector_Normalise(srcNormal);
-                
-                vec3d distanceVec = Vector_Sub(src.obj_POS, srcNormal);
-                float distanceFloat = Vector_Length(distanceVec);
+                vec3d M = Vector_Add(tri.p[0], tri.p[1]);
+                M = Vector_Add(M, tri.p[2]);
+                M = Vector_Div(M, 3.0f);
+
+                vec3d toLight = Vector_Sub(src.obj_POS, M);
+                float distanceFloat = Vector_Length(toLight);
 
                 if (distanceFloat > 100.0f || distanceFloat <= 1.0f) continue;
-
-                float light = Vector_DotProduct(srcNormal, src.obj_POS);
                 
-                tri.col.r /= light;
-                tri.col.g /= light;
-                tri.col.b /= light;
+                toLight = Vector_Div(toLight, distanceFloat);
 
+                vec3d triNormal = Vector_Normalise(normal);
+                
+                float diffuse = std::max(0.1f, Vector_DotProduct(normal, toLight));
+               // float attenuation = src.light_Level; // (distanceFloat * distanceFloat);
+                //float brightness = diffuse * attenuation;
+                if (diffuse > 0.0f) lightStrengths.push_back(diffuse);
+
+
+            }
+            if (lightStrengths.size() == 0) 
+            {
+                tri.col.r = 0.0f;
+                tri.col.g = 0.0f;
+                tri.col.b = 0.0f;
+            } else {
+                float max = 0.0f;
+                for (float& lgt : lightStrengths) 
+                {
+                    if (lgt > max ) max = lgt;
+                }
+                tri.col.r *= max;
+                tri.col.g *= max;
+                tri.col.b *= max;
             }
 
             ConvertToViewSpace(tri, matView);
