@@ -76,7 +76,12 @@ void HandleControls(olc::PixelGameEngine& Engine, Player& PlayerInfo, float fEla
     {
         std::cout << "Creating sphere" << std::endl;
 
-        vec3d newPos = Vector_Add(PlayerInfo.p_Camera, vForward);
+        vec3d directionVector = Vector_Mul(PlayerInfo.vLookDir, 5.0f);
+        vec3d newPos = Vector_Add(PlayerInfo.p_Camera, directionVector);
+        
+        newPos.x -= 10.0f;
+        newPos.z -= 6.5f;
+
         Object sphere;
         sphere.obj_POS = newPos;
 
@@ -87,13 +92,18 @@ void HandleControls(olc::PixelGameEngine& Engine, Player& PlayerInfo, float fEla
     {
         std::cout << "Creating cube" << std::endl;
         
-        vec3d newPos = Vector_Add(PlayerInfo.p_Camera, PlayerInfo.vLookDir);
+        vec3d directionVector = Vector_Mul(PlayerInfo.vLookDir, 5.0f);
+        vec3d newPos = Vector_Add(PlayerInfo.p_Camera, directionVector);
         
+        newPos.x -= 10.0f;
+        newPos.z -= 6.5f;
+
         Object Cube;
         Cube.emits_Light = true;
         Cube.light_Level = 1.0f;
         Cube.obj_POS = newPos;
-        
+        Cube.obj_Vel = Vector_Mul(PlayerInfo.vLookDir, 0.1f);
+
         Cube.obj_Mesh = CreateModel::CreateCubeMesh(10, newPos);
 
         Objects.push_back(Cube); 

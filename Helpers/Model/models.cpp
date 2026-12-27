@@ -1,11 +1,14 @@
 #include "./models.h"
 #include "../../Helpers/Math/math.h"
 
-mesh Object::update_Obj()
+mesh Object::update_Obj(float& fElapsedTime)
 {
     mesh updatedMesh;
 
     vec3d newPos = Vector_Add(obj_POS, obj_Vel);
+    //newPos = Vector_Mul(newPos, fElapsedTime);
+
+    Object::obj_POS = newPos;
 
     for (int i = 0; i < obj_Mesh.triangles.size(); i++)
     {
@@ -17,6 +20,8 @@ mesh Object::update_Obj()
 
         updatedMesh.triangles.push_back(currTri);
     }
+
+    
 
     return updatedMesh;
 }

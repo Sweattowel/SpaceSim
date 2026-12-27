@@ -26,7 +26,7 @@ std::list<triangle> CreateFrame(std::vector<Object>& LightSources,std::vector<me
         {
             TransformTriangle(tri, matWorld);
 
-            vec3d normal = GetNormal(tri, PlayerInfo.p_Camera);
+            vec3d normal = GetNormal(tri);
             vec3d vCameraRay = Vector_Sub(tri.p[0], PlayerInfo.p_Camera);
 
             if (Vector_DotProduct(normal, vCameraRay) > 0.0f) continue;
@@ -207,7 +207,7 @@ void TransformTriangle(triangle& tri, mat4x4& matWorld)
     tri.p[1] = Matrix_MultiplyVector(matWorld, tri.p[1]);
     tri.p[2] = Matrix_MultiplyVector(matWorld, tri.p[2]);
 }
-vec3d GetNormal(triangle& tri, vec3d& p_Camera)
+vec3d GetNormal(triangle& tri)
 {
     vec3d line1, line2;
 

@@ -68,7 +68,7 @@ class Sim : public olc::PixelGameEngine
                     LightSources.push_back(obj);
                 }
 
-                mesh drawMesh = obj.update_Obj();
+                mesh drawMesh = obj.update_Obj(fElapsedTime);
 
                 ToDraw.push_back(drawMesh);
             }

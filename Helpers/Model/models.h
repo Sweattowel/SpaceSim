@@ -50,7 +50,7 @@ struct Object
     float obj_Mass = 1.0f;
 
     vec3d obj_POS = {0.0f, 0.0f, 0.0f};
-    vec3d obj_Vel = {10.0f, 0.0f, 0.0f};
+    vec3d obj_Vel = {0.0f, 0.0f, 0.0f};
 
     vec2d obj_Rot = {0.0f, 0.0f };
     vec2d obj_RotVel = {0.0f, 0.0f};
@@ -62,7 +62,7 @@ struct Object
     bool emits_Light = false;
     float light_Level = 0.0f;
 
-    mesh update_Obj();
+    mesh update_Obj(float& fElapsedTime);
 
     
 };
