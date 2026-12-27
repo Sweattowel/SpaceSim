@@ -1,5 +1,6 @@
 #pragma once
 
+#include <map>
 #include <string>
 #include <vector>
 #include "../../olcPixelGameEngine.h"
@@ -66,12 +67,23 @@ struct Object
 
     
 };
-enum DrawFlag
+
+struct PlayerOptions
 {
-    Vec,
-    Tri,
-    FillTri
+    std::string optionName = "Untitled";
+    std::vector<std::string> optionStateChoices = {"true", "False"};
+    int selectedState = 0;
+    
+    std::string getResult();
 };
+
+enum optionNames
+{
+    DrawChoice,
+    ShowPlayerInfo,
+
+};
+
 struct Player
 {
     vec3d p_Camera;
@@ -82,7 +94,24 @@ struct Player
     float p_PlayerSpeed = 4.0f;
     
     // Flags for rendering
-    DrawFlag DrawChoice = FillTri;
-    bool ShowPlayerInfo = true;
     float Scale = 1.0f;
+
+    int selectedOption = 0;
+
+    std::map<optionNames, PlayerOptions> playerOptions
+    {
+ 
+        {optionNames::DrawChoice,
+        {
+            "DrawChoice",
+            {"Vec","Dot"},
+            0
+        }},
+        {optionNames::ShowPlayerInfo,
+        {
+            "ShowPlayerInfo",
+            {"True", "False"},
+            0
+        }}
+    };
 };

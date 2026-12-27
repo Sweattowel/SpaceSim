@@ -6,7 +6,10 @@
 
 #include "./Helpers/Model/models.h"
 #include "./Helpers/Model/createModel.h"
+
 #include "./Helpers/Render/render.h"
+#include "./Helpers/Render/hud.h"
+
 #include "./Helpers/Math/math.h"
 
 class Sim : public olc::PixelGameEngine
@@ -76,6 +79,8 @@ class Sim : public olc::PixelGameEngine
             HandleControls(*this, PlayerInfo, fElapsedTime, Objects);
             std::list<triangle> CreatedFrame =  CreateFrame(LightSources, ToDraw, Sim::ScreenWidth(), Sim::ScreenHeight(), 90.0, PlayerInfo, matProj, *pDepthBuffer);
             RenderFrame(*this, CreatedFrame, PlayerInfo);
+            
+            DrawHud(*this, Objects, PlayerInfo);
 
             return true;
         }

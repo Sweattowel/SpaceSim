@@ -51,25 +51,27 @@ void HandleControls(olc::PixelGameEngine& Engine, Player& PlayerInfo, float fEla
         PlayerInfo.pitch = 0.0f;
         PlayerInfo.roll = 0.0f;
     };
+    /*
     if (Engine.GetKey(olc::Key::P).bPressed) PlayerInfo.ShowPlayerInfo = !PlayerInfo.ShowPlayerInfo;
     if (Engine.GetKey(olc::Key::O).bPressed) 
     {
         //    Vec,
         //    Tri,
         //    FillTri
-
+        
         switch (PlayerInfo.DrawChoice) {
             case Vec:
-                PlayerInfo.DrawChoice = Tri;
+            PlayerInfo.DrawChoice = Tri;
             break;
             case Tri:
-                PlayerInfo.DrawChoice = FillTri;
+            PlayerInfo.DrawChoice = FillTri;
             break;
             case FillTri:
-                PlayerInfo.DrawChoice = Vec;
+            PlayerInfo.DrawChoice = Vec;
             break;
         }
     };
+    */
 
 
     if (Engine.GetKey(olc::Key::K).bPressed)

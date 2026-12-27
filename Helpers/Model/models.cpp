@@ -25,3 +25,7 @@ mesh Object::update_Obj(float& fElapsedTime)
 
     return updatedMesh;
 }
+std::string PlayerOptions::getResult()
+{
+    return PlayerOptions::optionStateChoices[PlayerOptions::selectedState];
+}

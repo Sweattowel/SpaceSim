@@ -1,9 +1,7 @@
 #include "render.h"
 
 #include <algorithm>
-#include <cstddef>
 #include <list>
-#include <string>
 #include <vector>
 #include "../../Helpers/Math/math.h"
 
@@ -107,66 +105,32 @@ void RenderFrame(olc::PixelGameEngine& engine, std::list<triangle> CreatedFrame,
 {
     engine.FillRect(0,0, engine.ScreenWidth(), engine.ScreenHeight(), olc::BLACK);
 
-    switch (p.DrawChoice) 
-    {
-        case Vec:
-            for (triangle& tri : CreatedFrame)
-            {
-                engine.DrawTriangle(tri.p[0].x, tri.p[0].y, tri.p[1].x, tri.p[1].y, tri.p[2].x,tri.p[2].y, tri.col);
-            }
-        break;
-        case Tri:
-            for (triangle& tri : CreatedFrame)
-            {
-                engine.Draw(tri.p[0].x, tri.p[0].y, tri.col);
-                engine.Draw(tri.p[1].x, tri.p[1].y, tri.col);
-                engine.Draw(tri.p[2].x, tri.p[2].y, tri.col);
-            }
-        break;
-        case FillTri:
-            for (triangle& tri : CreatedFrame)
-            {
-                engine.FillTriangle(tri.p[0].x, tri.p[0].y, tri.p[1].x, tri.p[1].y, tri.p[2].x,tri.p[2].y, tri.col);
-            }
-        break;
-        default:
-            for (triangle& tri : CreatedFrame)
-            {
-                engine.DrawTriangle(tri.p[0].x, tri.p[0].y, tri.p[1].x, tri.p[1].y, tri.p[2].x,tri.p[2].y, tri.col);
-            }
-        break;
-    }
-
+    std::string drawChoice = p.playerOptions[optionNames::DrawChoice].getResult();
     
-    if (p.ShowPlayerInfo)
+    if (drawChoice == "Vec") 
     {
-        std::vector<std::string> ToDrawStrings;
-
-        ToDrawStrings.push_back( 
-            "X:" + std::to_string(p.p_Camera.x) +
-            "Y:" + std::to_string(p.p_Camera.y) +
-            "Z:" + std::to_string(p.p_Camera.z)
-        );
-        
-        ToDrawStrings.push_back("SC" + std::to_string(p.Scale));
-
-        switch (p.DrawChoice) {
-            case Vec: ToDrawStrings.push_back("DC: Vec"); break;
-            case Tri: ToDrawStrings.push_back("DC: Tri"); break;
-            case FillTri: ToDrawStrings.push_back("DC: FTri"); break;
-            default : ToDrawStrings.push_back("Broken"); break;
-        }
-        
-
-
-        float height = engine.GetTextSize("S").y;
-
-        for (size_t i = 0; i < ToDrawStrings.size(); i++)
+        for (triangle& tri : CreatedFrame)
         {
-            std::string& str = ToDrawStrings[i];
-            engine.DrawString(0.0f, (i * height) + (i * p.Scale), str, olc::WHITE, p.Scale);
+            engine.DrawTriangle(tri.p[0].x, tri.p[0].y, tri.p[1].x, tri.p[1].y, tri.p[2].x,tri.p[2].y, tri.col);
         }
+        return;
     }
+    if (drawChoice == "Dot") 
+    {
+        for (triangle& tri : CreatedFrame)
+        {
+            engine.Draw(tri.p[0].x, tri.p[0].y, tri.col);
+            engine.Draw(tri.p[1].x, tri.p[1].y, tri.col);
+            engine.Draw(tri.p[2].x, tri.p[2].y, tri.col);
+        }
+        return;
+    }
+    
+    for (triangle& tri : CreatedFrame)
+    {
+        engine.FillTriangle(tri.p[0].x, tri.p[0].y, tri.p[1].x, tri.p[1].y, tri.p[2].x,tri.p[2].y, tri.col);
+    }
+    
 }
 mat4x4 CreateMatWorld(float fYaw, float fTheta)
 {
