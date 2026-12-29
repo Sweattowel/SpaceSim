@@ -36,25 +36,25 @@ class Sim : public olc::PixelGameEngine
 
             matProj = Matrix_MakeProjection(90.0f, (float)ScreenHeight() / (float)ScreenWidth(), 0.1f, 1000.0f);
 
-            Object Sphere;
+            Object Cache(Objects);
             
-            Sphere.obj_Mesh = CreateModel::CreateSphereMesh(9,9, 10.0f, PlayerInfo.p_Camera);
+            Cache.obj_Mesh = CreateModel::CreateSphereMesh(9,9, 10.0f, PlayerInfo.p_Camera);
             
-            Object Cube;
-            Cube.emits_Light = true;
-            Cube.light_Level = 0.5f;
-            Cube.obj_POS = {0.0f,40.0f,0.0f};
-            Cube.obj_Mesh = CreateModel::CreateCubeMesh(20.0f, {0.0f,0.0f,0.0f});
+            Objects.push_back(Cache);
             
-            Objects.push_back(Sphere);
-            Objects.push_back(Cube);
+            Cache.emits_Light = true;
+            Cache.light_Level = 0.5f;
+            Cache.obj_POS = {0.0f,40.0f,0.0f};
+            Cache.obj_Mesh = CreateModel::CreateCubeMesh(20.0f, {0.0f,0.0f,0.0f});
+            
+            Objects.push_back(Cache);
 
-            Cube.emits_Light = false;
-            Cube.light_Level = 0.5f;
-            Cube.obj_POS = {0.0f,0.0f,10.0f};
-            Cube.obj_Mesh = CreateModel::CreateCubeMesh(20.0f, {0.0f,0.0f,0.0f});
+            Cache.emits_Light = false;
+            Cache.light_Level = 0.5f;
+            Cache.obj_POS = {0.0f,0.0f,10.0f};
+            Cache.obj_Mesh = CreateModel::CreateCubeMesh(20.0f, {0.0f,0.0f,0.0f});
             
-            Objects.push_back(Cube);
+            Objects.push_back(Cache);
             
             return true;
         }
@@ -71,7 +71,7 @@ class Sim : public olc::PixelGameEngine
                     LightSources.push_back(obj);
                 }
 
-                mesh drawMesh = obj.update_Obj(fElapsedTime);
+                mesh drawMesh = obj.update_Obj(fElapsedTime, PlayerInfo);
 
                 ToDraw.push_back(drawMesh);
             }

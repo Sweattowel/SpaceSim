@@ -84,7 +84,7 @@ void HandleControls(olc::PixelGameEngine& Engine, Player& PlayerInfo, float fEla
         newPos.x -= 10.0f;
         newPos.z -= 6.5f;
 
-        Object sphere;
+        Object sphere(Objects);
         sphere.obj_POS = newPos;
 
         sphere.obj_Mesh = CreateModel::CreateSphereMesh(10,10,10,newPos);
@@ -100,7 +100,7 @@ void HandleControls(olc::PixelGameEngine& Engine, Player& PlayerInfo, float fEla
         newPos.x -= 10.0f;
         newPos.z -= 6.5f;
 
-        Object Cube;
+        Object Cube(Objects);
         Cube.emits_Light = true;
         Cube.light_Level = 1.0f;
         Cube.obj_POS = newPos;

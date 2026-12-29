@@ -42,31 +42,7 @@ struct mesh
     std::vector<triangle> triangles;
 };
 
-struct Object
-{
 
-    int obj_ID = -1;
-    std::string obj_Name = "untitledObject";
-
-    float obj_Mass = 1.0f;
-
-    vec3d obj_POS = {0.0f, 0.0f, 0.0f};
-    vec3d obj_Vel = {0.0f, 0.0f, 0.0f};
-
-    vec2d obj_Rot = {0.0f, 0.0f };
-    vec2d obj_RotVel = {0.0f, 0.0f};
-    
-    mesh obj_Mesh;
-
-    bool obj_DrawHeading = false;
-    
-    bool emits_Light = false;
-    float light_Level = 0.0f;
-
-    mesh update_Obj(float& fElapsedTime);
-
-    
-};
 
 struct PlayerOptions
 {
@@ -114,4 +90,35 @@ struct Player
             0
         }}
     };
+};
+
+struct Object
+{
+
+    int obj_ID = -1;
+    std::string obj_Name = "untitledObject";
+
+    float obj_Mass = 1.0f;
+
+    vec3d obj_POS = {0.0f, 0.0f, 0.0f};
+    vec3d obj_Vel = {0.0f, 0.0f, 0.0f};
+
+    vec2d obj_Rot = {0.0f, 0.0f };
+    vec2d obj_RotVel = {0.0f, 0.0f};
+    
+    mesh obj_Mesh;
+
+    bool obj_DrawHeading = false;
+    
+    bool emits_Light = false;
+    float light_Level = 0.0f;
+
+    // Add reference to location where object is stored so it can remove itself when needed on update
+    std::vector<Object>& obj_Location;
+    
+    Object(std::vector<Object>& newLocation)
+        :   obj_Location(newLocation) {}
+        
+    mesh update_Obj(float& fElapsedTime, Player& p);
+    void delete_obj();
 };
