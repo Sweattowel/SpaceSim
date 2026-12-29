@@ -105,7 +105,7 @@ void RenderFrame(olc::PixelGameEngine& engine, std::list<triangle> CreatedFrame,
 {
     engine.FillRect(0,0, engine.ScreenWidth(), engine.ScreenHeight(), olc::BLACK);
 
-    std::string drawChoice = p.playerOptions[optionNames::DrawChoice].getResult();
+    std::string drawChoice = p.playerOptions[0].getResult();
     
     if (drawChoice == "Vec") 
     {
@@ -125,12 +125,13 @@ void RenderFrame(olc::PixelGameEngine& engine, std::list<triangle> CreatedFrame,
         }
         return;
     }
-    
-    for (triangle& tri : CreatedFrame)
+    if (drawChoice == "Fill") 
     {
-        engine.FillTriangle(tri.p[0].x, tri.p[0].y, tri.p[1].x, tri.p[1].y, tri.p[2].x,tri.p[2].y, tri.col);
+        for (triangle& tri : CreatedFrame)
+        {
+            engine.FillTriangle(tri.p[0].x, tri.p[0].y, tri.p[1].x, tri.p[1].y, tri.p[2].x,tri.p[2].y, tri.col);
+        }
     }
-    
 }
 mat4x4 CreateMatWorld(float fYaw, float fTheta)
 {

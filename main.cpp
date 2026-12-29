@@ -36,7 +36,7 @@ class Sim : public olc::PixelGameEngine
 
             matProj = Matrix_MakeProjection(90.0f, (float)ScreenHeight() / (float)ScreenWidth(), 0.1f, 1000.0f);
 
-            Object Cache(Objects);
+            Object Cache(&Objects);
             
             Cache.obj_Mesh = CreateModel::CreateSphereMesh(9,9, 10.0f, PlayerInfo.p_Camera);
             

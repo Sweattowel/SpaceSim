@@ -53,13 +53,6 @@ struct PlayerOptions
     std::string getResult();
 };
 
-enum optionNames
-{
-    DrawChoice,
-    ShowPlayerInfo,
-
-};
-
 struct Player
 {
     vec3d p_Camera;
@@ -68,27 +61,35 @@ struct Player
     float pitch = 0.0f;
     float yaw = 0.0f;
     float p_PlayerSpeed = 4.0f;
-    
-    // Flags for rendering
-    float Scale = 1.0f;
 
     int selectedOption = 0;
 
-    std::map<optionNames, PlayerOptions> playerOptions
+    std::vector<PlayerOptions> playerOptions
     {
  
-        {optionNames::DrawChoice,
+        
         {
-            "DrawChoice",
-            {"Vec","Dot"},
+            "Draw",
+            {"Dot","Vec", "Fill"},
             0
-        }},
-        {optionNames::ShowPlayerInfo,
+        },
+        
         {
-            "ShowPlayerInfo",
+            "pInf",
             {"True", "False"},
             0
-        }}
+        },
+        
+        {
+            "scle",
+            {"0.1", "0.5", "1.0", "1.5", "2.0"},
+            2
+        },
+        {
+            "sped",
+            { "0.0","0.5", "1.0", "2.0", "5.0", "10.0","20.0"},
+            1
+        }
     };
 };
 
@@ -114,10 +115,12 @@ struct Object
     float light_Level = 0.0f;
 
     // Add reference to location where object is stored so it can remove itself when needed on update
-    std::vector<Object>& obj_Location;
+    std::vector<Object>* obj_Location;
     
-    Object(std::vector<Object>& newLocation)
-        :   obj_Location(newLocation) {}
+    Object(std::vector<Object>* newLocation)
+        :   obj_Location(newLocation) {
+            obj_ID = newLocation->size() + 1;
+        }
         
     mesh update_Obj(float& fElapsedTime, Player& p);
     void delete_obj();

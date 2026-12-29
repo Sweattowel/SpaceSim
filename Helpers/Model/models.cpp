@@ -1,5 +1,7 @@
 #include "./models.h"
 #include "../../Helpers/Math/math.h"
+#include <algorithm>
+#include <iostream>
 #include <vector>
 
 mesh Object::update_Obj(float& fElapsedTime, Player& p)
@@ -9,10 +11,8 @@ mesh Object::update_Obj(float& fElapsedTime, Player& p)
     vec3d newPos = Vector_Add(obj_POS, obj_Vel);
 
     vec3d pDistance = Vector_Sub(p.p_Camera,newPos);
-    if (Vector_Length(pDistance) > 10.0f) Object::delete_obj();
+    if (Vector_Length(pDistance) > 100.0f) Object::delete_obj();
 
-    //newPos = Vector_Mul(newPos, fElapsedTime);
-    
     Object::obj_POS = newPos;
 
     for (int i = 0; i < obj_Mesh.triangles.size(); i++)
@@ -30,17 +30,22 @@ mesh Object::update_Obj(float& fElapsedTime, Player& p)
 }
 void Object::delete_obj()
 {
-    std::vector<Object> cache;
+    auto& objects = *obj_Location;
 
-    for (Object& o : Object::obj_Location)
-    {
-        if (o.obj_ID != Object::obj_ID)
+    auto it = std::find_if(objects.begin(), objects.end(), 
+        [this](const Object& o) 
         {
-            cache.push_back(o);
+            return o.obj_ID == obj_ID;
         }
+    );
+
+    if (it == objects.end())
+    {
+        std::cout << "Failed to find object" << std::endl;
+        return;
     }
 
-    Object::obj_Location = cache;
+    objects.erase(it);
 }
 std::string PlayerOptions::getResult()
 {
